@@ -21,8 +21,8 @@
 - Các dòng đã ghi / phụ trách trong `ket-qua/`:
   - `ket-qua/flags_04.csv` (dòng 2–3): xác minh 2 cờ `size_plausible` (`track 5`, frame `0–19`) và `no_support` (`track 90`, frame `4–11`), cả hai `checked=yes, correct=yes`.
   - `ket-qua/audit_log.csv` (dòng 12–13): 2 lượt xem của `P4` tại `sequence_04`, `cam01`, frame `5` (`track 5`) và frame `6` (`track 90`).
-  - `ket-qua/qc6.csv` (dòng 2–16): lập phiếu QC 6 cho đủ 15 cặp `camera × sequence` (`sequence_01`–`04` dựa trên 8/8 cờ đã xác nhận, phần chưa mở ảnh và `sequence_05` đặt `Hold / chua_kiem` kèm điều kiện).
-  - `ket-qua/decision.md`: lập bảng quyết định bàn giao theo đơn vị nhỏ nhất có bằng chứng (`Rework` cho từng camera/track lỗi, `Hold` cho phần chưa kiểm kèm điều kiện mở lại).
+  - `ket-qua/qc6.csv` (dòng 2–16): lập phiếu QC 6 cho đủ 15 cặp `camera × sequence` (`sequence_01`–`04` dựa trên 8/8 cờ đã xác nhận; `sequence_05` cập nhật theo 3 cờ trong `flags_holdout.csv`, đặt `Hold / chua_kiem` do chưa mở ảnh CVAT).
+  - `ket-qua/decision.md`: lập bảng quyết định bàn giao theo đơn vị nhỏ nhất có bằng chứng (`Rework` cho từng camera/track lỗi đã xác minh ở `01–04`; `Hold` kèm điều kiện mở ảnh xác minh cho 3 cờ `sequence_05` và các camera chưa kiểm).
 
 ## 4. Exit ticket (3 câu)
 

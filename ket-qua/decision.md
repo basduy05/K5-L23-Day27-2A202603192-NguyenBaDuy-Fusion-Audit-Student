@@ -1,7 +1,7 @@
 # Quyết định bàn giao · Day 27 · T005
 
 **Người lập:** Phạm Mạnh Hùng (P4 · Trưởng QC)  
-**Nguồn đối chiếu:** `ket-qua/flags_01.csv`–`flags_04.csv`, `ket-qua/audit_log.csv` (12 lượt, dòng 2–13), `ket-qua/check_report.md`.  
+**Nguồn đối chiếu:** `ket-qua/flags_01.csv`–`flags_04.csv`, `ket-qua/flags_holdout.csv` (chạy 1 lần lúc `2026-12-14 21:35:27 +07:00` với ngưỡng tại tag `lock-d27` commit `fb4edb3`), `ket-qua/audit_log.csv` (12 lượt, dòng 2–13), `ket-qua/check_report.md`.  
 **Nguyên tắc:** Ra quyết định ở **đơn vị nhỏ nhất có bằng chứng** (camera từ frame F, hoặc từng track/đoạn frame cụ thể). Các phần chưa mở ảnh CVAT được đặt **Hold** (`sync_signature=chua_kiem`) kèm điều kiện kiểm bổ sung.
 
 | Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Mã nguyên nhân | Con số làm bằng chứng | Điều kiện mở lại / bàn giao |
@@ -17,7 +17,9 @@
 | `sequence_04` | `track 5`, frame `0–19` | **Rework** | `LBL` | `size_plausible`: cuboid `l = 9,50 m, w = 1,77 m, h = 1,50 m` (vượt khung xe con `3,0–6,0 m`, `median_residual_px = 8,5 px`); ảnh `cam01` frame 5 xác nhận là xe con bị vẽ hộp quá dài (`flags_04.csv` dòng 2; `audit_log.csv` dòng 12). | Vẽ lại cuboid `track 5` (frame 0–19) ôm đúng thân xe con (`l` trong khoảng `3,0–6,0 m`) và chạy lại kiểm tra không còn cờ `size_plausible`. |
 | `sequence_04` | `track 90`, frame `4–11` | **Rework** | `MDL` *(hoặc `LBL`)* | `no_support`: `0` điểm LiDAR hỗ trợ sau lọc trong `8` frame liên tiếp (`4–11`); ảnh `cam01` frame 6 xác nhận trong hộp không có xe thật (box ma / `ghost`) (`flags_04.csv` dòng 3; `audit_log.csv` dòng 13). | Xóa box ma `track 90` (frame 4–11) và kiểm tra bước tiền gán nhãn/hậu xử lý để lọc bỏ cuboid có `< 10` điểm hỗ trợ. |
 | `sequence_04` | `cam03` và `cam05` (toàn sequence) | **Hold** | *(chưa kiểm)* | `0` cờ riêng trên `cam03`, `cam05`; chưa mở ảnh CVAT kiểm 2 camera này. | Kiểm mẫu ít nhất 1 frame trên `cam03` và `cam05` sau khi sửa xong `track 5` và xóa `track 90`. |
-| `sequence_05` | Holdout (`cam01`, `cam03`, `cam05`) | **Hold** | *(chưa kiểm)* | Chưa nhận gói `sequence_05` và chưa chạy `flags_holdout.csv` sau tag `lock-d27`. | Sau khi P2 push tag `lock-d27`, chạy `fusion_checks_l2.py` đúng 1 lần trên `sequence_05`, đối chiếu cờ và cập nhật quyết định cuối. |
+| `sequence_05` | `cam01`, frame `12–19` | **Hold** | `SNS` *(nghi ngờ, chưa mở ảnh)* | `flags_holdout.csv` dòng 2 báo `calib_step = 0,75°` (> 0,5°) trên `cam01` đoạn frame 12–19 (chạy 1 lần sau `lock-d27`, chưa mở ảnh CVAT xác minh). | Mở ảnh CVAT đối chiếu `cam01` tại frame 11 (mốc trước) và frame 12 (mốc sau) trên xe đỗ và xe chạy; nếu cùng lệch thì chuyển sang **Rework (`SNS`)** và hiệu chuẩn lại `cam01` từ frame 12–19 đến `< 0,5°`. |
+| `sequence_05` | `track 3` và `track 8`, frame `14–15` | **Hold** | `LBL` *(nghi ngờ, chưa mở ảnh)* | `flags_holdout.csv` dòng 3–4 báo `implied_speed = 95 m/s` (`track 3`) và `91 m/s` (`track 8`) tại cùng cặp frame 14–15 (> 50 m/s, dấu hiệu `ID swap`; chưa mở ảnh CVAT xác minh). | Mở ảnh CVAT tại frame 14 và 15 kiểm tra xem `track 3` và `track 8` có đổi chỗ ID không; nếu xác nhận đổi ID thì chuyển sang **Rework (`LBL`)** sửa lại gán `track_id` liên tục từ frame 15 trở đi. |
+| `sequence_05` | `cam03` và `cam05` (toàn sequence) | **Hold** | *(chưa kiểm)* | `0` cờ riêng trên `cam03` và `cam05` trong `flags_holdout.csv`; chưa mở ảnh CVAT. | Kiểm mẫu ít nhất 1 frame trên `cam03` và `cam05` sau khi xác minh xong 3 cờ của `sequence_05`. |
 
 ---
 

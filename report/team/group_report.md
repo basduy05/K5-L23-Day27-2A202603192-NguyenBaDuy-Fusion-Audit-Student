@@ -11,7 +11,7 @@
 
 - Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`
 - Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`
-- Quỹ lượt mở ảnh đã dùng (chi tiết trong `ket-qua/audit_log.csv`): ...
+- Quỹ lượt mở ảnh đã dùng (chi tiết trong `ket-qua/audit_log.csv`): 12/30 lượt (4 ở `sequence_01`, 0 ở `sequence_02`, 6 ở `sequence_03` gồm 2 lượt mở nhầm frame 5, 2 ở `sequence_04`, 0 ở `sequence_05`).
 
 Trên sequence 01–04, bộ kiểm tra báo 8 cờ. Nhóm đã xem 8 và xác nhận đúng 8/8.
 
@@ -43,18 +43,23 @@ Trên sequence 01–04, bộ kiểm tra báo 8 cờ. Nhóm đã xem 8 và xác n
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
+Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27` (chạy 1 lần lúc `2026-12-14 21:35:27 +07:00`, commit khóa `fb4edb3`, ngưỡng không đổi):
 
-...
+| Sequence | Đối tượng | Frame | Luật | Giá trị | Trạng thái xác minh |
+| --- | --- | --- | --- | --- | --- |
+| 05 | `cam01` | 12–19 | `calib_step` | `0,75°` | Chưa mở ảnh CVAT (`Hold`, nghi `SNS`) |
+| 05 | `track 3` | 14–15 | `implied_speed` | `95 m/s` | Chưa mở ảnh CVAT (`Hold`, nghi `LBL` / `ID swap`) |
+| 05 | `track 8` | 14–15 | `implied_speed` | `91 m/s` | Chưa mở ảnh CVAT (`Hold`, nghi `LBL` / `ID swap`) |
 
 ## 4. Quyết định bàn giao và điều kiện
 
 Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`):
 
-...
+- **Rework (đã xác minh bằng ảnh CVAT trên `01–04`):** `seq01 cam03` frame 8–19 (`SNS`, lệch calib 1,10°), `seq01 track 3` frame 10–19 (`LBL`, size drift +25%), `seq03 cam05` frame 0–9 (`SNS`, lệch đồng bộ 9,7 px), `seq03 track 2` frame 6–9 (`LBL`, yaw đảo 180°), `seq03 track 4 & 6` frame 11–12 (`LBL`, ID swap 84 m/s), `seq04 track 5` frame 0–19 (`LBL`, hộp dài 9,50 m), `seq04 track 90` frame 4–11 (`MDL`/`LBL`, box ma 0 điểm).
+- **Hold (`chua_kiem`, kèm điều kiện mở lại):** `seq02` (0 cờ nhưng chưa mở ảnh), các camera chưa kiểm của `seq01/03/04`, và `seq05` (đã phát hiện 3 cờ từ holdout, cần mở ảnh CVAT xác minh `cam01` frame 11–12 và cặp `track 3/8` frame 14–15 trước khi chốt `Rework`).
 
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 
 - Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
 - Phần cộng điểm Xưởng tính năng CVAT: nhóm không làm.
-- Sử dụng AI: hỗ trợ tính số liệu, soạn nhật ký và báo cáo. Kết luận khi nhìn ảnh do thành viên tự xem trên CVAT. Ý kiến của Coach về việc dùng AI: ...
+- Sử dụng AI: hỗ trợ tính số liệu, kiểm tra cấu trúc hồ sơ, soạn nhật ký và báo cáo. Kết luận khi nhìn ảnh do thành viên tự xem trực tiếp trên CVAT, không đưa ảnh dữ liệu vào AI.

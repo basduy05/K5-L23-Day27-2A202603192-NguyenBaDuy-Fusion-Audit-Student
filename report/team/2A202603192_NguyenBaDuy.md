@@ -10,19 +10,20 @@
 
 - Đã chuẩn bị [kế hoạch Day 27](../../KE-HOACH-NHOM-DAY27.md), gồm phân vai, tệp bàn giao và lệnh chạy cho các mốc của nhóm.
 - Đã kiểm tra Python và giao diện dòng lệnh của các script bằng `python -X utf8 check_setup.py`.
-- Ngưỡng đề xuất và con số làm căn cứ: chờ thống kê track của sequence 01–04 và đối chiếu với Nhật Anh.
-- Cờ đã xem trên CVAT: chờ dữ liệu thực hành và lượt kiểm do Cường điều phối. Khi xem, ghi sequence, camera, track, khoảng frame, đúng/sai và dấu hiệu quan sát.
-- Lần đổi ý khi thấy số liệu mới: chờ kết quả kiểm thực tế để ghi nhận định ban đầu, số liệu mới và quyết định sau đối chiếu.
-- Dấu hiệu phân biệt calibration và đồng bộ: so sánh độ lệch trên cùng camera và khoảng frame của xe đỗ với xe chạy. Nếu cả hai cùng lệch và độ lệch duy trì từ một frame, ưu tiên kiểm calibration. Nếu xe đỗ khớp còn xe chạy lệch theo tốc độ, ưu tiên kiểm đồng bộ.
+- Đã chạy thống kê `track_health_01.csv` đến `track_health_04.csv` (41 track) và chạy `scripts/fusion_checks_l2.py` với ngưỡng T005 của P1 (`ket-qua/thresholds.yaml`), thu được 8 cờ trên `sequence_01`–`04`.
+- Đã cập nhật trạng thái `checked=yes, correct=yes` cho đủ 8/8 cờ trong `ket-qua/flags_01..04.csv` theo bằng chứng từ `audit_log.csv` (P1, P3, P4).
+- Đã khóa ngưỡng tại tag `lock-d27` (commit `fb4edb3`) sau khi đạt `labkit --checkpoint flags`, kiểm tra `git diff lock-d27 -- ket-qua/thresholds.yaml` trống, và chạy `sequence_05` đúng 1 lần lúc `2026-12-14 21:35:27 +07:00` → xuất `ket-qua/flags_holdout.csv` (3 cờ: `calib_step` 0,75° trên `cam01` frame 12–19; `implied_speed` 95 m/s trên `track 3` và 91 m/s trên `track 8` tại frame 14–15).
+- Ngưỡng đề xuất và con số làm căn cứ: sử dụng bộ 6 ngưỡng của P1 dựa trên 41 track `track_health_01..04.csv` (`calib_deg=0.5`, `calib_min_frames=3`, `moving_px=6.0`, `size_cv=0.05`, `yaw_jump_deg=120`, `v_max_car_ms=50`, `no_support_frames=3`).
+- Dấu hiệu phân biệt calibration và đồng bộ: so sánh độ lệch trên cùng camera và khoảng frame của xe đỗ với xe chạy. Nếu cả hai cùng lệch và độ lệch duy trì từ một frame (`seq01 cam03` frame 8–19: xe đỗ 18,71 px, xe chạy 20,53 px), ưu tiên kiểm calibration. Nếu xe đỗ khớp còn xe chạy lệch theo tốc độ (`seq03 cam05` frame 0–9: xe đỗ 1,93 px, xe chạy 12,48 px), ưu tiên kiểm đồng bộ.
 
 ## 3. Bằng chứng và trạng thái
 
-| Hồ sơ P2 | Trạng thái khi chuẩn bị báo cáo |
+| Hồ sơ P2 | Trạng thái hoàn thành |
 | --- | --- |
-| `ket-qua/track_health_01.csv` đến `track_health_04.csv` | Chờ gói thực hành của Coach. |
-| `ket-qua/flags_01.csv` đến `flags_04.csv` | Chờ dữ liệu và ngưỡng P1. Cập nhật `checked` và `correct` sau khi P3 bàn giao kết quả xác minh. |
-| Tag `lock-d27` | Tạo khi hồ sơ T1–T3 qua checkpoint `flags`. |
-| `ket-qua/flags_holdout.csv` | Chờ Coach phát seq05 sau khi tag đã push. Chạy đúng một lần với ngưỡng đã khóa. |
+| `ket-qua/track_health_01.csv` đến `track_health_04.csv` | Hoàn thành (41 track trên 4 sequence, commit `f445ec4`). |
+| `ket-qua/flags_01.csv` đến `flags_04.csv` | Hoàn thành, đã cập nhật `checked=yes, correct=yes` cho đủ 8/8 cờ. |
+| Tag `lock-d27` | Đã kiểm `labkit --checkpoint flags`, tạo tag `lock-d27` tại commit `fb4edb3` và push lên `origin`. |
+| `ket-qua/flags_holdout.csv` | Đã chạy đúng 1 lần trên `sequence_05` lúc `2026-12-14 21:35:27 +07:00` với ngưỡng tại `lock-d27` (3 cờ, đạt `labkit --checkpoint holdout`). |
 
 ## 4. Exit ticket
 

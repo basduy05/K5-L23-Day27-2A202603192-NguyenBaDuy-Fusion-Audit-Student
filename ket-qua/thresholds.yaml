@@ -1,0 +1,15 @@
+# Day 27 · T005 · T2 v1 · Hoàng Nhật Anh (P1) bàn giao Nguyễn Bá Duy (P2)
+# 41 track trong track_health_01.csv đến track_health_04.csv của P2 (commit f445ec4).
+# Đối chiếu thêm theo frame bằng scripts/fusion_checks_l2.py trên sequence 01–04.
+calib_deg: 0.5          # Tiêu chí của lô, giữ nguyên.
+calib_min_frames: 3     # lý do: 12/240 cặp camera–frame vượt 0,5°, liên tiếp tại seq01 cam03 (8–19). Mốc 3 giữ được chuỗi này và bỏ qua dao động 1–2 frame.
+moving_px: 6.0          # lý do: chênh lệch trung vị xe chạy trừ xe đỗ dưới 5,82 px ở 230/240 cặp camera–frame. 10 cặp còn lại trên seq03 cam05 đạt 6,28–13,79 px.
+moving_speed_ms: 1.0    # lý do: 25/41 track có tốc độ trung vị ≤ 0,75 m/s, 16 track còn lại ≥ 6,77 m/s. Mốc 1 m/s tách hai nhóm.
+size_cv: 0.05           # lý do: 40/41 track có CV ≤ 0,021, riêng seq01 track 3 đạt 0,1111. Luật dùng 2 lần ngưỡng, tức thay đổi trên 10% so với trung vị 3 frame đầu.
+yaw_jump_deg: 120       # lý do: 40/41 track có bước nhảy yaw lớn nhất bằng 0°. Mốc 120° bắt được lần đảo hướng 180° của seq03 track 2.
+v_max_car_ms: 50        # lý do: tốc độ trung vị theo track cao nhất là 13,36 m/s. Trong 767 bước giữa các frame, 765 bước dưới 14,07 m/s và 2 bước trên 84 m/s. Mốc 50 tách hai nhóm.
+no_support_frames: 3    # lý do: 800/808 cuboid có ít nhất 10 điểm sau lọc. Track 90 seq04 có 0 điểm trong 8 frame liên tiếp. Mốc 3 loại các đợt thiếu điểm chỉ dài 1–2 frame.
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]

@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
 
 ```powershell
 $s = '01'
-$group = 'MA_NHOM'
+$group = 'T005'
 $cvatUser = 'TAI_KHOAN_CVAT'
 python check_setup.py --data data --cvat-url http://localhost:8080
 New-Item -ItemType Directory -Force ../d27-cvat | Out-Null

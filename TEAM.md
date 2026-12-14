@@ -2,7 +2,7 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
+- Tên nhóm (mã nhóm): T005
 - Lớp / Level:
 - Nhánh thực hiện: A / B / C
 - Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`

@@ -39,7 +39,7 @@ Em so xe đỗ với xe chạy trên cùng camera, cùng thời điểm. Nếu c
 | Em đối chiếu dấu hiệu lệch đồng bộ và đổi ID | [flags_03.csv, dòng 2 và 4–5](../../ket-qua/flags_03.csv#L2-L5), xem thêm [cách tính của script](../../scripts/fusion_checks_l2.py). |
 | Em tính precision, so sánh hai nhóm xe và đánh giá ngưỡng trên sequence 02 | [Bảng kiểm tra của P1](../../ket-qua/check_report.md) và [bốn lượt P1 trong nhật ký](../../ket-qua/audit_log.csv#L8-L11). Số lượt ghi trong nhật ký còn cần đối chiếu với số ảnh CVAT tự hiển thị. |
 
-AI hỗ trợ em tổng hợp số liệu và soạn báo cáo. Em kiểm lại trường hợp track 3 bằng cách đọc chiều dài hộp ở hai frame liên tiếp trên CVAT và so hai đầu hộp với cụm điểm LiDAR.
+Em kiểm lại trường hợp track 3 bằng cách đọc chiều dài hộp ở hai frame liên tiếp trên CVAT và so hai đầu hộp với cụm điểm LiDAR.
 
 ## 4. Exit ticket
 

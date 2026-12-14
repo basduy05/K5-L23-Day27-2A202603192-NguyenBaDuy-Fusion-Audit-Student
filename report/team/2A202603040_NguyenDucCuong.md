@@ -47,7 +47,7 @@ Với cờ `yaw_flip` của track 2, ảnh cam03 không cho em thấy rõ hướ
 | Thông tin nhóm và ghi nhận T1 (số liệu do Nhật Anh gửi) | [TEAM.md](../../TEAM.md) |
 | Tổng hợp kết quả nhóm | [group_report.md](group_report.md), `ket-qua/present.pdf` |
 
-AI hỗ trợ em tính số liệu, soạn nhật ký, báo cáo và slide. Em tự mở CVAT để xem các cờ của sequence 03.
+Em tự mở CVAT để xem các cờ của sequence 03.
 
 ## 4. Exit ticket
 

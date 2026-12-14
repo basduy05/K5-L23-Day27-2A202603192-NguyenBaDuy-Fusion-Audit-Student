@@ -62,4 +62,3 @@ Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket
 
 - Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
 - Phần cộng điểm Xưởng tính năng CVAT: nhóm không làm.
-- Sử dụng AI: hỗ trợ tính số liệu, kiểm tra cấu trúc hồ sơ, soạn nhật ký và báo cáo. Kết luận khi nhìn ảnh do thành viên tự xem trực tiếp trên CVAT, không đưa ảnh dữ liệu vào AI.

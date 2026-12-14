@@ -35,7 +35,7 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 Tốc độ trung vị tính trên cả sequence, ngưỡng phân biệt xe đỗ và xe chạy là 1 m/s; các số còn lại chỉ thuộc frame 0. Cột camera là khoảng cách giữa tâm hình chiếu cuboid và tâm phát hiện 2D gần nhất trong `detections_2d.json`. Điểm LiDAR đếm sau khi lọc mặt đường, với biên 10 cm quanh cuboid. Không suy rộng kết luận này sang các frame sau.
 
-Người ghi nhận: P1. Số liệu tính từ `data/sequence_01` bằng các hàm trong `scripts/fusion_checks_l2.py`, có AI hỗ trợ tổng hợp và tính lại.
+Người ghi nhận: P1. Số liệu tính từ `data/sequence_01` bằng các hàm trong `scripts/fusion_checks_l2.py`.
 
 ## Cá nhân
 

@@ -4,7 +4,7 @@
 
 - Họ tên: Phạm Mạnh Hùng
 - MSSV: 2A202603240
-- Email: 26ai.hungpm@vinuni.edu.vn
+- Email: satan22072005@gmail.com
 - Bí danh & vai trò trong nhóm: P4 · Trưởng QC (kiểm bằng chứng CVAT `sequence_04`, lập `ket-qua/qc6.csv` và `ket-qua/decision.md`)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể

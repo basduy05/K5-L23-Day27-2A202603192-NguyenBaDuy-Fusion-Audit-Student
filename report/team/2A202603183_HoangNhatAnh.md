@@ -19,7 +19,7 @@ Với mỗi camera ở từng frame, em lấy trung vị sai số chiếu của 
 | cam03, frame 7 và 8, xe đỗ 2 và xe chạy 9 | Ở frame 7, hai hộp còn bám xe. Sang frame 8, cả hai cùng lệch về một phía. Trung vị sai số của cả nhóm xe đỗ tăng từ 1,46 lên 19,09 px, của nhóm xe chạy tăng từ 3,49 lên 22,17 px. | Cờ `calib_step` **đúng** tại mốc chuyển. Hai nhóm tăng gần bằng nhau, lần lượt 17,63 và 18,68 px. Em ưu tiên kiểm tra hiệu chuẩn cam03. |
 | cam01, frame 9 và 10, track 3 | Hộp dài 4,35 m ở frame 9 và 5,44 m ở frame 10. Chiều rộng vẫn là 1,92 m và chiều cao vẫn là 1,54 m. Ở góc nhìn ngang, hai đầu hộp vượt khỏi cụm điểm LiDAR. | Cờ `size_drift` **đúng** tại frame 10. Chiều dài tăng 1,09 m, khoảng 25%, trong khi cụm điểm thân xe vẫn dài khoảng 4,35 m. Em xếp đây là lỗi nhãn (`LBL`). |
 
-Em kiểm trực tiếp các mốc chuyển trong bảng. Khoảng frame 8–19 và 10–19 là phạm vi do script báo. Khi tính precision, em sẽ đối chiếu từng dòng cờ với nhật ký của Cường và trạng thái xác minh do Duy cập nhật. Hai lần xem trước và sau một mốc chuyển chỉ kiểm chứng một cờ.
+Em kiểm trực tiếp các mốc chuyển trong bảng. Khoảng frame 8–19 và 10–19 là phạm vi do script báo. Em đã đối chiếu từng dòng cờ với nhật ký của Cường và trạng thái xác minh do Duy cập nhật. Bốn lượt xem trên sequence 01 xác minh hai cờ. Trên cả bốn sequence, nhóm xác nhận đúng 8/8 cờ. Mỗi loại chỉ có một hoặc hai cờ nên em chưa thể kết luận bộ kiểm tra sẽ giữ được kết quả này trên dữ liệu mới.
 
 ### Một lần em đổi nhận định
 
@@ -37,6 +37,7 @@ Em so xe đỗ với xe chạy trên cùng camera, cùng thời điểm. Nếu c
 | Em đối chiếu phân bố từ bảng của Duy | [Sequence 01](../../ket-qua/track_health_01.csv), [02](../../ket-qua/track_health_02.csv), [03](../../ket-qua/track_health_03.csv) và [04](../../ket-qua/track_health_04.csv). |
 | Em xác minh hai mốc trên sequence 01 | [flags_01.csv, dòng 2–3](../../ket-qua/flags_01.csv#L2-L3), đối chiếu với task `D27-T005-seq01`. |
 | Em đối chiếu dấu hiệu lệch đồng bộ và đổi ID | [flags_03.csv, dòng 2 và 4–5](../../ket-qua/flags_03.csv#L2-L5), xem thêm [cách tính của script](../../scripts/fusion_checks_l2.py). |
+| Em tính precision, so sánh hai nhóm xe và đánh giá ngưỡng trên sequence 02 | [Bảng kiểm tra của P1](../../ket-qua/check_report.md) và [bốn lượt P1 trong nhật ký](../../ket-qua/audit_log.csv#L8-L11). Số lượt ghi trong nhật ký còn cần đối chiếu với số ảnh CVAT tự hiển thị. |
 
 AI hỗ trợ em tổng hợp số liệu và soạn báo cáo. Em kiểm lại trường hợp track 3 bằng cách đọc chiều dài hộp ở hai frame liên tiếp trên CVAT và so hai đầu hộp với cụm điểm LiDAR.
 

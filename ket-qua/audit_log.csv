@@ -1,0 +1,13 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_03,5,8,cam05,P3,"Mở nhầm frame 5, định mở frame 9","Mở nhầm, không dùng để xác nhận cờ"
+sequence_03,5,2,cam03,P3,"Mở nhầm frame 5, định mở frame 9","Mở nhầm, không dùng để xác nhận cờ"
+sequence_03,9,8,cam05,P3,Cờ moving_only cam05 frame 0-9 (9.7 px): xem lại xe chạy 8 so với xe đỗ 3 ở cuối khoảng cờ,"Hộp track 8 trượt khỏi thân xe, track 3 vẫn ôm sát xe. Cờ moving_only đúng (SNS)"
+sequence_03,9,2,cam03,P3,Cờ yaw_flip track 2 frame 6-9: so hướng cuboid với frame 5 và với hướng xe trên ảnh,Yaw track 2 đảo 180° so với trước và sau đoạn lỗi theo dữ liệu góc xoay; ảnh chưa rõ hướng đầu xe. Cờ yaw_flip đúng (LBL)
+sequence_03,11,4,cam03,P3,Cờ implied_speed track 4 và 6 frame 11-12 (84 m/s): ghi vị trí hai ID trước bước nhảy,"Xe gần mang ID 4, xe xa mang ID 6. Mốc trước khi đổi ID"
+sequence_03,12,4,cam03,P3,Cờ implied_speed track 4 và 6 frame 11-12 (84 m/s): xem hai ID có đổi chỗ cho nhau so với frame 11 không,"Xe gần chuyển sang ID 6, xe xa sang ID 4 dù hai xe gần như đứng yên (ID switch). Hai cờ implied_speed đúng (LBL)"
+sequence_01,7,2,cam03,P1,"Cờ calib_step cam03 frame 8-19 (1.10 deg): ảnh mốc trước bước nhảy, xem xe đỗ 2 và xe chạy 9","Hộp xe 2 và 9 tương đối ôm sát xe, chưa thấy lệch bất thường. Mốc trước lỗi"
+sequence_01,8,2,cam03,P1,Cờ calib_step cam03 frame 8-19 (1.10 deg): xem xe đỗ 2 và xe chạy 9 có cùng lệch so với frame 7 không,"Hình chiếu xe 2 và 9 cùng lệch sang trái, ước tính 16.4 và 23 px. Cờ đúng (SNS)"
+sequence_01,9,3,cam01,P1,Cờ size_drift track 3 frame 10-19 (25%): ảnh mốc trước khi kích thước cuboid đổi,"Cuboid ôm sát cụm điểm, dài 4.35 m. Mốc trước lỗi"
+sequence_01,10,3,cam01,P1,Cờ size_drift track 3 frame 10-19 (25%): xem cuboid có dài hơn thân xe không,"Cuboid tăng lên 5.44 m, cụm điểm vẫn dài 4.35 m, dư 25%. Cờ đúng (LBL)"
+sequence_04,5,5,cam01,P4,"Cờ size_plausible track 5 frame 0-19 (l=9.50 m): xem cuboid có vượt thân xe không, xe thuộc loại gì","Xe con bình thường, cuboid dài 9.50 m vượt xa thân xe. Cờ đúng (LBL)"
+sequence_04,6,90,cam01,P4,Cờ no_support track 90 frame 4-11 (< 10 điểm): xem trong cuboid có xe và điểm LiDAR không,"Trong hộp không có xe, LiDAR không có cụm điểm thân xe (ghost). Cờ đúng (MDL/LBL, chưa chốt mã)"
